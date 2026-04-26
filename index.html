@@ -1,69 +1,1127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Naveenkumar | DevOps Engineer</title>
-  <style>
-    body { font-family: Arial; margin: 0; background: #0f172a; color: #e2e8f0; }
-    header { padding: 40px; text-align: center; }
-    section { padding: 40px; max-width: 900px; margin: auto; }
-    h1, h2 { color: #38bdf8; }
-    .card { background: #1e293b; padding: 20px; margin: 20px 0; border-radius: 10px; }
-  </style>
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naveen Kumar S — Senior DevOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1117;
+    --paper: #f5f2ec;
+    --accent: #c8401a;
+    --accent2: #1a6dc8;
+    --muted: #6b7280;
+    --border: #d6d0c4;
+    --card: #ffffff;
+    --tag-bg: #eae6de;
+    --aws-orange: #FF9900;
+  }
 
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(245, 242, 236, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    text-decoration: none;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-left { padding-right: 60px; }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  h1.hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .hero-summary {
+    font-size: 0.97rem;
+    color: #374151;
+    line-height: 1.75;
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── HERO RIGHT — METRICS ── */
+  .hero-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .metric-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .metric-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .metric-card.blue::before { background: var(--accent2); }
+  .metric-card.green::before { background: #16a34a; }
+  .metric-card.orange::before { background: var(--aws-orange); }
+
+  .metric-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem;
+    line-height: 1;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .metric-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  h2.section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .achievement-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    transition: transform 0.2s;
+  }
+
+  .achievement-card:hover { transform: translateY(-2px); }
+
+  .achievement-icon {
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+  }
+
+  .achievement-stat {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .achievement-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-top: 1px solid var(--border);
+    padding: 36px 0;
+    gap: 48px;
+    transition: background 0.2s;
+  }
+
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+
+  .exp-meta { padding-top: 4px; }
+
+  .exp-company {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .exp-location {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .exp-roles { display: flex; flex-direction: column; gap: 28px; }
+
+  .role-block { }
+
+  .role-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .role-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 3px 8px;
+    background: var(--tag-bg);
+    color: var(--accent);
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  .role-period-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .role-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .role-bullets li {
+    font-size: 0.9rem;
+    color: #374151;
+    line-height: 1.6;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .role-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  .role-bullets strong { color: var(--ink); }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+  }
+
+  .skill-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--tag-bg);
+    color: var(--ink);
+    font-size: 0.8rem;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .tag:hover { border-color: var(--accent); background: #fff; }
+
+  .tag.highlight { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .cert-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    border-color: var(--aws-orange);
+  }
+
+  .cert-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: #1a1a2e;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+  }
+
+  .cert-info { flex: 1; }
+
+  .cert-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .cert-issuer {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .cert-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .cert-link::after { content: '→'; }
+
+  /* ── EXPLORING ── */
+  .exploring-strip {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 48px;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .exploring-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .exploring-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aws-orange);
+    white-space: nowrap;
+  }
+
+  .exploring-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .exploring-tag {
+    padding: 8px 16px;
+    border: 1px solid rgba(245,242,236,0.2);
+    color: var(--paper);
+    font-size: 0.85rem;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-intro {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  .contact-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: border-color 0.2s, transform 0.15s;
+    font-size: 0.9rem;
+  }
+
+  .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+
+  .contact-link-icon { font-size: 1.2rem; width: 28px; text-align: center; }
+
+  .contact-link-label { font-weight: 500; }
+
+  .contact-link-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .awards-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .award-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .award-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+
+  .award-text {
+    font-size: 0.88rem;
+    color: #374151;
+    line-height: 1.5;
+  }
+
+  .award-title {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 0.92rem;
+    margin-bottom: 2px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-loc {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  h1.hero-name  { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-title   { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-summary { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-cta     { animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-right   { animation: fadeUp 0.7s 0.2s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+    .hero-left { padding-right: 0; }
+    .hero-right { grid-template-columns: 1fr 1fr; }
+    section { padding: 60px 24px; }
+    .achievements-grid { grid-template-columns: 1fr 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 12px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .exploring-strip { padding: 32px 24px; }
+    footer { padding: 24px; flex-direction: column; gap: 10px; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-right { grid-template-columns: 1fr 1fr; }
+    .achievements-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    h1.hero-name { font-size: 2.6rem; }
+  }
+</style>
+</head>
 <body>
 
-<header>
-  <h1>Naveenkumar Srinivasan</h1>
-  <p>Senior DevOps / Cloud Engineer | AWS | Platform Engineering</p>
-</header>
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#">Naveen Kumar S</a>
+  <ul class="nav-links">
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-<section>
-  <h2>About Me</h2>
-  <p>
-    Senior DevOps Engineer with 10+ years of experience in AWS, cloud infrastructure,
-    and platform engineering. Specialized in building scalable, secure, and highly available systems.
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Senior DevOps Engineer · L6</p>
+    <h1 class="hero-name">Naveen<br><em>Kumar S</em></h1>
+    <p class="hero-title">Cloud Platform Engineering · SRE · SecOps<br>Multi-Region AWS · IaC · Observability</p>
+    <p class="hero-summary">
+      10+ years building highly available, secure cloud platforms at fintech scale.
+      Specialised in multi-region, multi-account AWS architecture, Infrastructure as Code,
+      and CI/CD automation — delivering zero-downtime migrations and measurable cost reduction
+      at Funding Societies | Modalku Group, Singapore.
+    </p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="mailto:nawinkumar94@gmail.com">↗ Get In Touch</a>
+      <a class="btn-secondary" href="https://www.linkedin.com/in/naveen-kumar-srinivasan-68a2b2a8/" target="_blank">LinkedIn Profile</a>
+      <a class="btn-secondary" href="https://github.com/nawinkumar94" target="_blank">GitHub</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="metric-card">
+      <div class="metric-num">10+</div>
+      <div class="metric-label">Years of engineering experience</div>
+    </div>
+    <div class="metric-card blue">
+      <div class="metric-num">50+</div>
+      <div class="metric-label">Services migrated EC2 → ECS/Fargate</div>
+    </div>
+    <div class="metric-card green">
+      <div class="metric-num">99.99%</div>
+      <div class="metric-label">Platform uptime over 3+ years</div>
+    </div>
+    <div class="metric-card orange">
+      <div class="metric-num">4</div>
+      <div class="metric-label">AWS Professional & Specialty certifications</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ── ACHIEVEMENTS ── -->
+<section id="achievements">
+  <div class="section-header">
+    <span class="section-num">01 /</span>
+    <h2 class="section-title">Key Achievements</h2>
+  </div>
+  <div class="achievements-grid">
+    <div class="achievement-card">
+      <div class="achievement-icon">💰</div>
+      <div class="achievement-stat">$150K+</div>
+      <div class="achievement-desc">Estimated annual AWS cost savings via rightsizing, load balancer consolidation, and environment scheduling (20–30% reduction)</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">⚡</div>
+      <div class="achievement-stat">40%</div>
+      <div class="achievement-desc">MTTR reduction using Datadog observability stacks — cutting avg P1 resolution from 3+ hours to under 30 minutes</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🚀</div>
+      <div class="achievement-stat">Daily</div>
+      <div class="achievement-desc">Improved deployment frequency from weekly releases to daily deployments via CI/CD modernisation (Jenkins → CircleCI → GitHub Actions)</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🔒</div>
+      <div class="achievement-stat">~80%</div>
+      <div class="achievement-desc">Reduction in cross-account blast radius through least-privilege IAM, SCPs, and network segmentation across 6 markets</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🐳</div>
+      <div class="achievement-stat">200+</div>
+      <div class="achievement-desc">Docker image CVEs remediated; hardened base images for Python, Node.js & Java — ~80% reduction in critical vulnerability exposure</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🤖</div>
+      <div class="achievement-stat">70%</div>
+      <div class="achievement-desc">Effort reduction in DB audit cycles via AI-augmented LLM-based risk classification pipeline for DDL change analysis</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">02 /</span>
+    <h2 class="section-title">Work Experience</h2>
+  </div>
+  <div class="experience-list">
+
+    <!-- Funding Societies -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Funding Societies<br>Modalku Group</div>
+        <div class="exp-period">Jan 2021 – Present</div>
+        <div class="exp-location">Singapore (Remote)</div>
+      </div>
+      <div class="exp-roles">
+
+        <div class="role-block">
+          <div class="role-title">Senior DevOps Engineer <span class="role-badge">L6</span></div>
+          <div class="role-period-sub">April 2025 – Present</div>
+          <ul class="role-bullets">
+            <li>Architected <strong>automation-first DevOps workflows</strong> using GitHub Actions, Activepieces & Slack integrations — eliminating ~15+ hrs/week of manual BAU operations and reducing human-error incidents by ~60%</li>
+            <li>Owned <strong>multi-region, multi-account AWS platform operations</strong> across 6 markets, enforcing least-privilege IAM and reducing cross-account blast radius by ~80% through SCPs and network segmentation</li>
+            <li>Drove <strong>IaC standardisation at scale</strong> across AWS & Cloudflare covering 100+ infrastructure components — cutting configuration drift incidents to zero</li>
+            <li>Pioneered <strong>AI-augmented DB audit pipeline</strong> using LLM-based risk classification for DDL change analysis, reducing audit cycles from weeks to hours (~70% effort reduction)</li>
+            <li>Led <strong>cloud cost optimisation</strong> programs delivering 20–30% cost reduction (est. $150K+ annual savings) across all AWS accounts</li>
+            <li>Strengthened <strong>incident readiness</strong> with Datadog APM, logs, metrics, synthetic monitors & SLO dashboards — reducing MTTR by 40% and P1 resolution from 3+ hours to under 30 minutes</li>
+          </ul>
+        </div>
+
+        <div class="role-block">
+          <div class="role-title">Senior DevOps Engineer <span class="role-badge">L5</span></div>
+          <div class="role-period-sub">April 2022 – April 2025</div>
+          <ul class="role-bullets">
+            <li>Delivered <strong>end-to-end CI/CD pipelines & IaC</strong> (Terraform/Terragrunt) for 50+ microservices across 3 entities with &lt;5-minute rollback capability and zero post-deployment outages</li>
+            <li>Executed <strong>zero-downtime database & platform upgrades</strong> — RDS PostgreSQL v11→v14, ElastiCache, and 30+ ECS services — achieving 0 production incidents across all upgrade cycles</li>
+            <li>Migrated <strong>50+ workloads from EC2 → ECS/Fargate</strong>, reducing infrastructure management overhead by ~50% and improving horizontal scaling response time from 8 minutes to under 90 seconds</li>
+            <li>Led <strong>AWS single-account to secure multi-account migration</strong> across 4 accounts (prod, staging, shared-services, security) maintaining 100% ecosystem integrity and zero data loss</li>
+            <li>Self-hosted and scaled <strong>Activepieces & Appsmith</strong> on ECS/Fargate achieving 99.99% uptime across 3+ years of operation</li>
+          </ul>
+        </div>
+
+        <div class="role-block">
+          <div class="role-title">DevOps Engineer</div>
+          <div class="role-period-sub">January 2021 – April 2022</div>
+          <ul class="role-bullets">
+            <li>Modernised CI/CD platforms — migrating Jenkins → CircleCI for 50+ microservices, improving scalability and deployment consistency</li>
+            <li>Implemented Datadog & Papertrail observability — reducing alert noise by 50% and enabling proactive detection of 90% of production issues before customer impact</li>
+            <li>Remediated 200+ Docker image CVEs and established hardened base images for Python, Node.js & Java runtimes</li>
+            <li>Automated secrets & IAM hygiene via Terraform policy-as-code, eliminating 100% of manually managed long-lived credentials across 15+ services</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Infoview -->
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Infoview Technologies</div>
+        <div class="exp-period">Jul 2015 – Dec 2020</div>
+        <div class="exp-location">Chennai, India</div>
+      </div>
+      <div class="exp-roles">
+
+        <div class="role-block">
+          <div class="role-title">DevOps Engineer</div>
+          <div class="role-period-sub">Jan 2019 – Dec 2020</div>
+          <ul class="role-bullets">
+            <li>Architected serverless event-driven pipelines using <strong>AWS Lambda, SNS & Auto Scaling</strong> — reducing notification system overhead by ~60% with sub-second processing latency</li>
+            <li>Automated infrastructure provisioning using <strong>Terraform & Ansible</strong>, cutting environment setup time from 3 days to under 2 hours across 5+ environments</li>
+            <li>Executed a <strong>4TB zero-loss production data migration</strong> using AWS DMS within a 6-hour maintenance window</li>
+            <li>Built a <strong>real-time video analysis platform</strong> using AWS Rekognition, Lambda & DynamoDB with &lt;2-second end-to-end latency</li>
+          </ul>
+        </div>
+
+        <div class="role-block">
+          <div class="role-title">Senior Application Developer</div>
+          <div class="role-period-sub">Jan 2018 – Jan 2019</div>
+          <ul class="role-bullets">
+            <li>Led a team of <strong>5 developers</strong> to architect and deliver ERP inventory modules, accelerating downstream feature development by ~40%</li>
+            <li>Automated payroll processing workflows, reducing monthly cycle time from <strong>3 days to 4 hours</strong> and eliminating manual data entry errors for 200+ employees</li>
+          </ul>
+        </div>
+
+        <div class="role-block">
+          <div class="role-title">Application Developer</div>
+          <div class="role-period-sub">Jul 2015 – Jan 2018</div>
+          <ul class="role-bullets">
+            <li>Developed ERP web applications for accounting, HR & project management (Java/Spring) serving 200+ internal users</li>
+            <li>Built internal issue-tracking products to streamline engineering workflows</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">03 /</span>
+    <h2 class="section-title">Technical Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-label">Cloud Platforms</div>
+      <div class="skill-tags">
+        <span class="tag highlight">AWS</span>
+        <span class="tag">EC2</span>
+        <span class="tag">ECS / Fargate</span>
+        <span class="tag">RDS</span>
+        <span class="tag">S3</span>
+        <span class="tag">ElastiCache</span>
+        <span class="tag">VPC</span>
+        <span class="tag">IAM</span>
+        <span class="tag">AWS Organizations</span>
+        <span class="tag">SCPs</span>
+        <span class="tag">GuardDuty</span>
+        <span class="tag">Security Hub</span>
+        <span class="tag">CloudFront</span>
+        <span class="tag">ECR</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Infrastructure as Code</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Terraform</span>
+        <span class="tag highlight">Terragrunt</span>
+        <span class="tag">CloudFormation</span>
+        <span class="tag">Ansible</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">CI/CD & Automation</div>
+      <div class="skill-tags">
+        <span class="tag highlight">GitHub Actions</span>
+        <span class="tag">CircleCI</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">Activepieces</span>
+        <span class="tag">Appsmith</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Observability</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Datadog</span>
+        <span class="tag">APM</span>
+        <span class="tag">SLO Dashboards</span>
+        <span class="tag">Synthetic Monitors</span>
+        <span class="tag">Papertrail</span>
+        <span class="tag">AWS CloudWatch</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Security & Networking</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Cloudflare WAF</span>
+        <span class="tag">Zero Trust</span>
+        <span class="tag">Transit Gateway</span>
+        <span class="tag">VPC Design</span>
+        <span class="tag">Cloudflare DNS / CDN</span>
+        <span class="tag">Kong API Gateway</span>
+        <span class="tag">Consul</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Languages & Containers</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Docker</span>
+        <span class="tag">Container Hardening</span>
+        <span class="tag">Python</span>
+        <span class="tag">Shell Scripting</span>
+        <span class="tag">Java</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPLORING ── -->
+<div class="exploring-strip">
+  <div class="exploring-inner">
+    <span class="exploring-label">Currently Exploring</span>
+    <div class="exploring-tags">
+      <span class="exploring-tag">Kubernetes / EKS</span>
+      <span class="exploring-tag">Backstage (IDP)</span>
+      <span class="exploring-tag">AI-native CI/CD tooling</span>
+      <span class="exploring-tag">Cloudflare AI Gateway</span>
+      <span class="exploring-tag">MCP Self-hosting</span>
+      <span class="exploring-tag">LLM-backed Observability</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ── CERTIFICATIONS ── -->
+<section id="certifications">
+  <div class="section-header">
+    <span class="section-num">04 /</span>
+    <h2 class="section-title">AWS Certifications</h2>
+  </div>
+  <div class="certs-grid">
+    <a class="cert-card" href="https://www.credly.com/search#f=null&q=naveen+kumar+srinivasan&sort=RELEVANT" target="_blank" rel="noopener">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-info">
+        <div class="cert-name">AWS Certified DevOps Engineer – Professional</div>
+        <div class="cert-issuer">Amazon Web Services · Professional Level</div>
+        <div class="cert-link">Verify Certificate</div>
+      </div>
+    </a>
+    <a class="cert-card" href="https://www.credly.com/search#f=null&q=naveen+kumar+srinivasan&sort=RELEVANT" target="_blank" rel="noopener">
+      <div class="cert-icon">🔐</div>
+      <div class="cert-info">
+        <div class="cert-name">AWS Certified Security – Specialty</div>
+        <div class="cert-issuer">Amazon Web Services · Specialty Level</div>
+        <div class="cert-link">Verify Certificate</div>
+      </div>
+    </a>
+    <a class="cert-card" href="https://www.credly.com/search#f=null&q=naveen+kumar+srinivasan&sort=RELEVANT" target="_blank" rel="noopener">
+      <div class="cert-icon">☁️</div>
+      <div class="cert-info">
+        <div class="cert-name">AWS Certified Solutions Architect – Associate</div>
+        <div class="cert-issuer">Amazon Web Services · Associate Level</div>
+        <div class="cert-link">Verify Certificate</div>
+      </div>
+    </a>
+    <a class="cert-card" href="https://www.credly.com/search#f=null&q=naveen+kumar+srinivasan&sort=RELEVANT" target="_blank" rel="noopener">
+      <div class="cert-icon">⚙️</div>
+      <div class="cert-info">
+        <div class="cert-name">AWS Certified Developer – Associate</div>
+        <div class="cert-issuer">Amazon Web Services · Associate Level</div>
+        <div class="cert-link">Verify Certificate</div>
+      </div>
+    </a>
+  </div>
+  <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);margin-top:20px;letter-spacing:0.04em;">
+    ⚠ &nbsp;Please share your Credly badge URLs to replace verification links with direct certificate links.
   </p>
 </section>
 
-<section>
-  <h2>Experience</h2>
+<div class="section-divider"></div>
 
-  <div class="card">
-    <h3>Funding Societies (Senior DevOps Engineer)</h3>
-    <p>
-      Led multi-region AWS architecture, zero-downtime migrations, ECS/Fargate migration,
-      CI/CD modernization (GitHub Actions), and cost optimization initiatives.
-    </p>
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-num">05 /</span>
+    <h2 class="section-title">Contact & Recognition</h2>
   </div>
-
-  <div class="card">
-    <h3>Infoview Technologies</h3>
-    <p>
-      Worked on AWS infrastructure, Terraform automation, serverless applications,
-      and large-scale data migration using AWS DMS.
-    </p>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">Let's build something resilient together.</p>
+      <p class="contact-sub">Open to senior DevOps, Platform Engineering, and SRE opportunities globally. Always happy to connect with fellow engineers.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:nawinkumar94@gmail.com">
+          <span class="contact-link-icon">✉️</span>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">nawinkumar94@gmail.com</div>
+          </div>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/naveen-kumar-srinivasan-68a2b2a8/" target="_blank">
+          <span class="contact-link-icon">💼</span>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">naveen-kumar-srinivasan-68a2b2a8</div>
+          </div>
+        </a>
+        <a class="contact-link" href="https://github.com/nawinkumar94" target="_blank">
+          <span class="contact-link-icon">🐙</span>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-value">github.com/nawinkumar94</div>
+          </div>
+        </a>
+        <a class="contact-link" href="tel:+917708847693">
+          <span class="contact-link-icon">📱</span>
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-value">+91 77088 47693</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;">Awards & Recognition</p>
+      <div class="awards-list">
+        <div class="award-item">
+          <span class="award-icon">🏅</span>
+          <div>
+            <div class="award-title">Catalyst Award</div>
+            <div class="award-text">Outstanding contribution to platform engineering and infrastructure modernisation</div>
+          </div>
+        </div>
+        <div class="award-item">
+          <span class="award-icon">⚡</span>
+          <div>
+            <div class="award-title">Excellence Award — "TRANSFORMERS"</div>
+            <div class="award-text">Team-wide recognition for driving transformational change across the engineering organisation</div>
+          </div>
+        </div>
+        <div class="award-item">
+          <span class="award-icon">🎯</span>
+          <div>
+            <div class="award-title">Zero-Bug Feature Delivery</div>
+            <div class="award-text">Multiple recognitions for delivering high-quality, bug-free features and dedicated team leadership</div>
+          </div>
+        </div>
+        <div class="award-item">
+          <span class="award-icon">🎓</span>
+          <div>
+            <div class="award-title">B.Tech, Information Technology</div>
+            <div class="award-text">Tagore Engineering College, Anna University, Chennai · CGPA 7.45 · 2011–2015</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-
 </section>
 
-<section>
-  <h2>Skills</h2>
-  <p>AWS, Terraform, ECS, Docker, GitHub Actions, Datadog, Cloudflare, Python</p>
-</section>
-
-<section>
-  <h2>Projects</h2>
-  <p>ML-based Android Malware Detection Application</p>
-</section>
-
-<section>
-  <h2>Contact</h2>
-  <p>Email: your-email@example.com</p>
-  <p>LinkedIn: linkedin.com/in/yourprofile</p>
-</section>
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-copy">© 2025 Naveen Kumar S — Senior DevOps Engineer</span>
+  <span class="footer-loc">📍 Chennai, Tamil Nadu, India</span>
+</footer>
 
 </body>
 </html>
